@@ -9,6 +9,7 @@ const staticAssets = Object.fromEntries([
  ['apple-touch-icon.png','image/png'],
  ['icon-192x192.png','image/png'],
  ['icon-512x512.png','image/png'],
+ ['og-image.png','image/png'],
  ['site.webmanifest','application/manifest+json; charset=utf-8']
 ].map(([f,type])=>['/'+f,{type,body:readFileSync(__dirname+'/public/'+f)}]));
 const rooms = new Map();
