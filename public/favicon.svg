@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="UNO Arena">
+  <defs>
+    <radialGradient id="bgGlow" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#42274f"/>
+      <stop offset="100%" stop-color="#171425"/>
+    </radialGradient>
+  </defs>
+  <!-- Rounded dark retro badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGlow)" stroke="#987b9c" stroke-width="2.5"/>
+  <!-- Hard drop shadow behind fan -->
+  <g fill="#0e0b19" opacity="0.65" transform="translate(2,3)">
+    <rect x="10" y="16" width="22" height="32" rx="3.5" transform="rotate(-20 21 32)"/>
+    <rect x="32" y="16" width="22" height="32" rx="3.5" transform="rotate(20 43 32)"/>
+    <rect x="21" y="12" width="22" height="34" rx="3.5"/>
+  </g>
+  <!-- Left card: Blue -->
+  <g transform="rotate(-20 21 33)">
+    <rect x="10" y="17" width="22" height="32" rx="3.5" fill="#2365a2" stroke="#fff5db" stroke-width="2.4"/>
+    <ellipse cx="21" cy="33" rx="7.5" ry="11" fill="none" stroke="#fff6da" stroke-width="1.6" transform="rotate(24 21 33)"/>
+  </g>
+  <!-- Right card: Red -->
+  <g transform="rotate(20 43 33)">
+    <rect x="32" y="17" width="22" height="32" rx="3.5" fill="#bd4134" stroke="#fff5db" stroke-width="2.4"/>
+    <ellipse cx="43" cy="33" rx="7.5" ry="11" fill="none" stroke="#fff6da" stroke-width="1.6" transform="rotate(24 43 33)"/>
+  </g>
+  <!-- Center front card: Yellow -->
+  <g>
+    <rect x="20.5" y="11.5" width="23" height="35" rx="3.5" fill="#ffe240" stroke="#fff5db" stroke-width="2.5"/>
+    <ellipse cx="32" cy="29" rx="8.2" ry="12.5" fill="none" stroke="#6b591e" stroke-width="1.8" transform="rotate(24 32 29)"/>
+    <path d="M27.5 22.5v8.2c0 2.9 1.8 4.6 4.5 4.6s4.5-1.7 4.5-4.6v-8.2h-2.9v8.1c0 1.3-.6 2.1-1.6 2.1s-1.6-.8-1.6-2.1v-8.1z" fill="#322640"/>
+  </g>
+</svg>

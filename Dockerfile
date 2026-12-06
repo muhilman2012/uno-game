@@ -6,6 +6,7 @@ ENV NODE_ENV=production \
     PORT=3883
 
 COPY package.json server.cjs index.html ./
+COPY public ./public
 
 USER node
 EXPOSE 3883
@@ -19,5 +20,6 @@ CMD ["node", "server.cjs"]
 FROM nginx:1.27-alpine AS web
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY public /usr/share/nginx/html
 
 EXPOSE 80

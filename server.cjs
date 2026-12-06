@@ -2,6 +2,15 @@ const http = require('node:http');
 const {randomUUID, randomInt} = require('node:crypto');
 const {readFileSync} = require('node:fs');
 const page = readFileSync(__dirname+'/index.html');
+const staticAssets = Object.fromEntries([
+ ['favicon.svg','image/svg+xml'],
+ ['favicon.ico','image/x-icon'],
+ ['favicon-32x32.png','image/png'],
+ ['apple-touch-icon.png','image/png'],
+ ['icon-192x192.png','image/png'],
+ ['icon-512x512.png','image/png'],
+ ['site.webmanifest','application/manifest+json; charset=utf-8']
+].map(([f,type])=>['/'+f,{type,body:readFileSync(__dirname+'/public/'+f)}]));
 const rooms = new Map();
 const colors = ['red','blue','green','yellow'];
 function check(ok,msg){if(!ok)throw Error(msg)}
@@ -155,6 +164,6 @@ function api(b){
  if(['card','draw'].includes(b.action)){check(b.rev===r.rev,'Meja sudah berubah.');move(r,p,b);scheduleBot(r);r.rev++}
  return {pending:r.pending||0,round:r.round,events:r.events,code:r.code,host:p===host,phase:r.phase,cards:r.cards,players:r.players.map(x=>({name:x.name,bot:!!x.bot,level:x.bot?(x.level||'Medium'):undefined,count:x.hand.length,you:x===p,rank:x.rank,visibleHand:p.rank?x.hand:undefined})),hand:p.hand,valid:p.hand.map((_,i)=>legal(r,p,i)),turn:r.turn,dir:r.dir,color:r.color,top:r.pile?.at(-1),log:r.log,rev:r.rev}
 }
-http.createServer(async(req,res)=>{try{res.setHeader('Cache-Control','no-store');if(req.url==='/'&&req.method==='GET'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(page)}check(req.url==='/api'&&req.method==='POST','Rute tidak tersedia.');let s='';for await(const buf of req){s+=buf;check(s.length<4096,'Permintaan terlalu besar.')}res.setHeader('Content-Type','application/json');res.end(JSON.stringify(api(JSON.parse(s))))}catch(e){res.statusCode=400;res.end(JSON.stringify({error:e.message}))}}).listen(Number(process.env.PORT||3883),'0.0.0.0');
+http.createServer(async(req,res)=>{try{if(req.method==='GET'&&staticAssets[req.url]){const a=staticAssets[req.url];res.setHeader('Cache-Control','public, max-age=604800');res.setHeader('Content-Type',a.type);return res.end(a.body)}res.setHeader('Cache-Control','no-store');if(req.url==='/'&&req.method==='GET'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(page)}check(req.url==='/api'&&req.method==='POST','Rute tidak tersedia.');let s='';for await(const buf of req){s+=buf;check(s.length<4096,'Permintaan terlalu besar.')}res.setHeader('Content-Type','application/json');res.end(JSON.stringify(api(JSON.parse(s))))}catch(e){res.statusCode=400;res.end(JSON.stringify({error:e.message}))}}).listen(Number(process.env.PORT||3883),'0.0.0.0');
 
 
