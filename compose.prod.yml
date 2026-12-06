@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    container_name: uno-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3883"
+      TZ: "Asia/Jakarta"
+    networks:
+      - uno_net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: .
+      target: web
+    container_name: uno-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8104}:80"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz | grep -q ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      uno_net: {}
+      web-proxy:
+        aliases:
+          - uno-web
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  uno_net:
+    driver: bridge
+  web-proxy:
+    external: true

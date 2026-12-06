@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    container_name: uno_app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3883"
+      TZ: "Asia/Jakarta"
+    networks:
+      - uno_net
+
+  web:
+    build:
+      context: .
+      target: web
+    container_name: uno_web
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3883}:80"
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - uno_net
+
+networks:
+  uno_net:
+    driver: bridge

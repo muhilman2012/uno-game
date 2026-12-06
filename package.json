@@ -1,0 +1,13 @@
+{
+  "name": "uno-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multiplayer & Bot UNO card game web application",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
